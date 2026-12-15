@@ -66,7 +66,7 @@ class LongNote extends FlxSpriteGroup {
                 part.x = note.x + (note.width/4);
                 part.y = note.y + (i * 75);
 
-                part.offset.add(note.strumline.noteskinData.sustains.offset[0]*-1, note.strumline.noteskinData.sustains.offset[1]*-1);
+                part.offset.add(note.strumline.noteskinData.sustains.offset[0]*-1, note.strumline.noteskinData.sustains.offset[1]*-1);                
 
                 if (useShader) part.shader = note.shader;
                 add(part);
@@ -86,8 +86,6 @@ class LongNote extends FlxSpriteGroup {
                 add(part);
             }
         }
-
-        //this.clipRect = note.strumnote.clip;
 	}
 
 	override function update(elapsed:Float)
@@ -97,10 +95,11 @@ class LongNote extends FlxSpriteGroup {
         for(i in 0...this.length){
             this.members[i].x = note.x + (note.width/4);
             this.members[i].y = note.y + (i * 75) + 30;
-            if(this.members[i].y - 75 <= note.strumnote.y){
-                this.members[i].alpha = 0;
+
+            if (note.strumnote.pressedOnNote || !note.strumnote.playable) {
+                this.members[i].clipToViewRect(0, note.strumnote.y + (note.strumnote.height / 2), 1280, 720, camera);
             } else {
-                this.members[i].alpha = 1;
+                this.members[i].clipRect = null;
             }
         }
 

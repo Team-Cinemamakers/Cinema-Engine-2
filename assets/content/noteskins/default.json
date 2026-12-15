@@ -75,7 +75,7 @@
             "fps": 24,
             "loop": false
         },
-        "offset": [40, 40],
+        "offset": [40, 45],
         "loopOffset": [0, 0],
         "endOffset": [-40, -40]
     }
