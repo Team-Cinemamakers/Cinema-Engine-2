@@ -119,7 +119,7 @@ class PlayState extends FlxState
 		// Gc.run(true);
 		// #end
 
-		hitsound = FlxG.sound.load(Paths.audio("scrollMenu", "audio/sounds", ENGINE));
+		hitsound = FlxG.sound.create(Paths.audio("scrollMenu", "audio/sounds", ENGINE)).setup(1, false, false);
 
 		Conductor.evDisp.addEventListener(Conductor.beatEvent.type, beatHit);
 		Conductor.evDisp.addEventListener(Conductor.stepEvent.type, stepHit);

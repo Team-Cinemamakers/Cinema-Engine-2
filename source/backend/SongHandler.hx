@@ -25,15 +25,24 @@ class SongHandler
 		//if it is a ce2 file it'll set the PCs temp directory, which if it exists, it will stream audio from there instead of loading an embedded sound :3
 		if(tempDir != ""){
 			trace('Loading song from temp directory: ' + tempDir);
-			inst = FlxG.sound.load(null, 1, false, null, false, false, tempDir + instPath + '.ogg');
-			voices = FlxG.sound.load(null, 1, false, null, false, false, tempDir + vocalsPath + '.ogg');
+			/*inst = FlxG.sound.load(null, 1, false, null, false, false, tempDir + instPath + '.ogg');
+			voices = FlxG.sound.load(null, 1, false, null, false, false, tempDir + vocalsPath + '.ogg');*/
+
+			inst = FlxG.sound.createFromURL(tempDir + instPath + '.ogg').setup(1, false, false);
+			voices = FlxG.sound.createFromURL(tempDir + vocalsPath + '.ogg').setup(1, false, false);
 		} else {
-			inst = FlxG.sound.load(Paths.audio(instPath, 'songs/' + songName), 1, false, null, false, false, null, null, function() {
+			/*inst = FlxG.sound.load(Paths.audio(instPath, 'songs/' + songName), 1, false, null, false, false, null, null, function() {
 				lod[0] = true;
 			});
 			voices = FlxG.sound.load(Paths.audio(vocalsPath, "songs/" + songName), 1, false, null, false, false, null, null, function() {
 				lod[1] = true;
-			});
+			});*/
+
+			inst = FlxG.sound.create(Paths.audio(instPath, 'songs/' + songName)).setup(1, false, false);
+			lod[0] = true;
+
+			voices = FlxG.sound.create(Paths.audio(vocalsPath, 'songs/' + songName)).setup(1, false, false);
+			lod[1] = true;
 		}
 		if(vocalsPath == "") hasVocals = false;
 	}
