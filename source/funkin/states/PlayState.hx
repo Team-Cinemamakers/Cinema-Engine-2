@@ -467,6 +467,27 @@ class PlayState extends FlxState
 			if (notesTypedGroup.members[i] != null)
 			{
 				var thisNote:Note = notesTypedGroup.members[i];
+				var nextNote:Note = null;
+
+				if (i+1 <= notesTypedGroup.length) {
+					nextNote = notesTypedGroup.members[i+1];
+				}
+				
+				if (nextNote != null) {
+					if (thisNote.noteData.value == noteVal 
+						&& nextNote.noteData.value == noteVal
+						&& thisNote.strumnote.playable
+						&& nextNote.strumnote.playable
+						&& MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 125)
+						&& MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), nextNote.noteData.time, 125))
+					{
+						if (nextNote.noteData.time < thisNote.noteData.time) {
+							thisNote = nextNote;
+						}
+					}
+				}
+				
+				
 				if (thisNote.noteData.value == noteVal
 					&& thisNote.strumnote.playable
 					&& MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 125))

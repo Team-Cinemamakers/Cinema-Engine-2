@@ -188,7 +188,7 @@ class Note extends FlxSprite {
 
 	public function clickedOnRow():Bool
 	{
-		if (MathUtil.isInRange(y, strumnote.y, 100))
+		if (MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), noteData.time, 125))
 		{
 			return true;
 		}

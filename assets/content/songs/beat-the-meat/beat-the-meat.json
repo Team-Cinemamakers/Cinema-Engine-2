@@ -16,11 +16,6 @@
 				"name": "meatboy",
 				"character": "meatboy",
 				"positionMarker": "opponentPos"
-			},
-			{
-				"name": "feddy",
-				"character": "feddy",
-				"positionMarker": "opponentPos"
 			}
 		],
 		"songFiles": {
@@ -69,45 +64,6 @@
 			},
 			{
 				"characters": [
-					"feddy"
-				],
-				"kerning": 50,
-				"playable": true,
-				"viewable": true,
-				"position": [
-					300,
-					200
-				],
-				"scale": [
-					0.3,
-					0.3
-				],
-				"noteskin": "default",
-				"strumNotes": [
-					{
-						"name": "Up",
-						"angle": 270,
-						"input": "noteLeft"
-					},
-					{
-						"name": "Up",
-						"angle": 180,
-						"input": "noteDown"
-					},
-					{
-						"name": "Up",
-						"angle": 0,
-						"input": "noteUp"
-					},
-					{
-						"name": "Up",
-						"angle": 90,
-						"input": "noteRight"
-					}
-				]
-			},
-			{
-				"characters": [
 					"meatboy"
 				],
 				"kerning": 125,
@@ -120,6 +76,7 @@
 					0.75,
 					0.75
 				],
+				"noteskin": "default",
 				"strumNotes": [
 					{
 						"angle": 270,
@@ -2090,19 +2047,6 @@
 					"type": 0,
 					"value": 3.0,
 					"length": 112.781954887218
-				}
-			]
-		},
-		{
-			"characters": [
-				"feddy"
-			],
-			"notes": [
-				{
-					"time": 2030.07518796992,
-					"type": 0,
-					"value": 1.0,
-					"length": 0.0
 				}
 			]
 		},
