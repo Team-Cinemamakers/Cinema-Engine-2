@@ -472,7 +472,7 @@ class PlayState extends FlxState
 					&& MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 125))
 				{
 					var hitType:NoteRating = NoteRating.BAD;
-					if (MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 30))
+					if (MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 50))
 					{
 						hitType = NoteRating.PERFECT;
 						score += 100;
@@ -489,13 +489,13 @@ class PlayState extends FlxState
 							splash.splash();
 						}
 					}
-					else if (MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 60))
+					else if (MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 85))
 					{
 						hitType = NoteRating.GREAT;
 						score += 75;
 						trace('great hit');
 					}
-					else if (MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 100))
+					else if (MathUtil.isInRange((Conductor.TIME + Conductor.deltaOffset), thisNote.noteData.time, 120))
 					{
 						hitType = NoteRating.GOOD;
 						score += 50;
@@ -515,7 +515,7 @@ class PlayState extends FlxState
 						thisNote.input = input;
 
 						var goodCover:Bool = false;
-						if (hitType == NoteRating.PERFECT)
+						if (thisNote.strumnote.playable)
 							goodCover = true;
 						else
 							goodCover = false;
