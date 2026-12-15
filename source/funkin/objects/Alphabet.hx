@@ -13,11 +13,11 @@ class Alphabet extends FlxSpriteGroup{
             var char:String = text.charAt(i);
             if(char == ' '){
                 char = 'o';
-                letter.alpha = 0;
+                letter.visible = false;
             }
             letter.frames = Paths.sparrow("alphabet", 'images/shared', ENGINE, letter, true, true);
-            letter.animation.addByPrefix(text.charAt(i), text.charAt(i).toUpperCase() + " bold", 24, true);
-            letter.animation.play(text.charAt(i));
+            letter.animation.addByPrefix(char, char.toUpperCase() + " bold", 24, true);
+            letter.animation.play(char);
             if(i == 0) letterScaleValue = desiredHeight/letter.height;
             letter.scale.set(letterScaleValue, letterScaleValue);
             letter.updateHitbox();
@@ -39,13 +39,13 @@ class Alphabet extends FlxSpriteGroup{
                 var letter:FlxSprite = new FlxSprite();
                 if(char == ' '){
                     char = 'o';
-                    letter.alpha = 0;
+                    letter.visible = false;
                 } else {
-                    letter.alpha = 1;
+                    letter.visible = true;
                 }
                 letter.frames = Paths.sparrow("alphabet", 'images/shared', ENGINE, letter, true, true);
-                letter.animation.addByPrefix(newText.charAt(i), newText.charAt(i).toUpperCase() + " bold", 24, true);
-                letter.animation.play(newText.charAt(i));
+                letter.animation.addByPrefix(char, char.toUpperCase() + " bold", 24, true);
+                letter.animation.play(char);
                 if(i == 0) letterScaleValue = desiredHeight/letter.height;
                 letter.scale.set(letterScaleValue, letterScaleValue);
                 letter.updateHitbox();
