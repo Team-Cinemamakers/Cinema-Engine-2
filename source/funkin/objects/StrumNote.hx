@@ -31,11 +31,14 @@ class StrumNote extends FlxSprite {
 	public var scrollDirection:String = "auto";
 
 	public var pressedOnNote:Bool = false;
+	public var pressedOnSustain:Bool = false;
 
 	private var noteSparrow:FlxAtlasFrames;
 
 	public var useShader:Bool = true;
 	public var noteShader:NoteShader;
+
+	public var animDeb:Float = 0;
 
 	public final defaultColors:Array<Array<String>> = [["0xBF4C99", "0xFFFFFF", "0x3F205C"], ["0x01FFFF", "0xFFFFFF", "0x1840BA"], ["0x12FA04", "0xFFFFFF", "0x034A42"], ["0xF83845", "0xFFFFFF", "0x6F0E39"]];
 
@@ -100,26 +103,38 @@ class StrumNote extends FlxSprite {
     override function update(elapsed:Float) {
         super.update(elapsed);
 
+		if (animation.curAnim != null)
+			if (animation.curAnim.name != 'press') animDeb += elapsed;
+		
+
 		if (CoolInput.held(input) && playable)
 		{
 			if (!pressedOnNote) {
 				if (animation.curAnim.name != 'press') {
 					if (useShader) this.shader = noteShader;
+					animDeb = 0;
 					playAnim('press');
 				}
 			} else {
-				if (animation.curAnim.name != 'confirm') {
+				if (animation.curAnim.name != 'confirm' || (animation.curAnim.finished && animation.curAnim.name == 'confirm' && pressedOnSustain)) {
 					if (useShader) this.shader = noteShader;
+					animDeb = 0;
 					playAnim('confirm');
 				}
 			}
 			
+			if (animDeb >= 0.5) {
+				if (useShader) this.shader = null;
+				playAnim('static');
+				pressedOnNote = false;
+				pressedOnSustain = false;
+			}
         } else if (!playable) {
-			if(!pressedOnNote && !characters[0].playingLongNote){
+			if(!pressedOnNote && !pressedOnSustain){
 				if (useShader) this.shader = null;
 				playAnim('static');
 			} else {
-				if (animation.curAnim.name != 'confirm' && pressedOnNote) {
+				if ((animation.curAnim.name != 'confirm' && pressedOnNote) || (animation.curAnim.finished && animation.curAnim.name == 'confirm' && pressedOnSustain)) {
 					if (useShader) this.shader = noteShader;
 					playAnim('confirm');
 				}
@@ -128,6 +143,7 @@ class StrumNote extends FlxSprite {
 			if (useShader) this.shader = null;
 			playAnim('static');
 			pressedOnNote = false;
+			pressedOnSustain = false;
 		}
 		clip.y = this.y + (this.height / 2);
 	}

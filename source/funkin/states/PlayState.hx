@@ -381,7 +381,7 @@ class PlayState extends FlxState
 		{
 			if (longNoteCover.strum != null)
 			{
-				if (!longNoteCover.strum.characters[0].playingLongNote)
+				if (!longNoteCover.strum.pressedOnSustain)
 				{
 					longNoteCover.end();
 				}
@@ -532,6 +532,7 @@ class PlayState extends FlxState
 					{
 						thisNote.alpha = 0;
 						thisNote.held = true;
+						thisNote.strumnote.pressedOnSustain = true;
 						trace('clicked long note');
 						thisNote.input = input;
 
@@ -655,8 +656,11 @@ class PlayState extends FlxState
 
 		if (eventData.doAnimation)
 		{
-			if (note != null && note.longNote != null)
+			if (note != null && note.longNote != null) {
 				note.setCharactersLongNoteState(true);
+				note.strumnote.pressedOnSustain = true;
+			}
+				
 			animDeb[strumlines.members.indexOf(note.strumline)] = 0;
 			playAnimation(char, animation, true, playable);
 		}

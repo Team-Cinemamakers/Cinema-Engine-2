@@ -116,11 +116,13 @@ class Note extends FlxSprite {
 		if(y <= 0 - this.height && longNote == null){
 				if(this.strumnote.playable){
 					setCharactersLongNoteState(false);
+					this.strumnote.pressedOnSustain = false;
 					PlayState.instance.notesTypedGroup.remove(this, true);
 					PlayState.instance.noteMiss(this, this.strumnote.input);
 					this.destroy();
 				} else {
 					setCharactersLongNoteState(false);
+					this.strumnote.pressedOnSustain = false;
 					this.strumnote.pressedOnNote = true;
 					PlayState.instance.activateEnemyNote(this.strumnote, this.noteData.value);
 					PlayState.instance.notesTypedGroup.remove(this, true);
@@ -140,9 +142,11 @@ class Note extends FlxSprite {
 					if (this.longNote != null){
 						this.alpha = 0;
 						setCharactersLongNoteState(true);
+						this.strumnote.pressedOnSustain = true;
 						PlayState.instance.createLongNoteCover(strumnote);
 					} else {
 						setCharactersLongNoteState(false);
+						this.strumnote.pressedOnSustain = false;
 						PlayState.instance.notesTypedGroup.remove(this, true);
 						this.destroy();
 					}
@@ -162,17 +166,20 @@ class Note extends FlxSprite {
 					PlayState.instance.noteMiss(this, this.strumnote.input);
 					trace('missed long note');
 					setCharactersLongNoteState(false);
+					this.strumnote.pressedOnSustain = false;
             		this.longNote.destroy();
             		this.destroy();			
 				} else {
 					PlayState.instance.notesTypedGroup.remove(this, true);
 					setCharactersLongNoteState(false);
+					this.strumnote.pressedOnSustain = false;
 					this.longNote.destroy();
 					this.destroy();
 				}
 			} else {
 				PlayState.instance.activateEnemyNote(this.strumnote, this.noteData.value);
 				setCharactersLongNoteState(false);
+				this.strumnote.pressedOnSustain = false;
 				this.longNote.destroy();
             	this.destroy();
 			}

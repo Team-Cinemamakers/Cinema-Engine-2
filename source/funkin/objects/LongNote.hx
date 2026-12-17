@@ -107,6 +107,7 @@ class LongNote extends FlxSpriteGroup {
             // trace('destroyed missed note');
             // trace('destroyed self');
             this.note.setCharactersLongNoteState(false);
+            this.note.strumnote.pressedOnSustain = false;
             PlayState.instance.notesTypedGroup.remove(this.note, true);
             note.destroy();
             this.destroy();
