@@ -583,11 +583,11 @@ class PlayState extends FlxState
 			playAnimation(strumnote.characters[i], strumnote.input, true);
 			if (newTmr[value] != null)
 			{
-				newTmr[value].reset(0.05);
+				newTmr[value].reset(0.1);
 			}
 			else
 			{
-				newTmr[value] = new FlxTimer().start(0.05, function(tmr:FlxTimer)
+				newTmr[value] = new FlxTimer().start(0.1, function(tmr:FlxTimer)
 				{
 					strumnote.pressedOnNote = false;
 				});
