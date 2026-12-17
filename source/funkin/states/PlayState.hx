@@ -504,7 +504,7 @@ class PlayState extends FlxState
 							var splash:NoteSplash = new NoteSplash(thisNote.strumnote,
 								thisNote.strumnote.x + thisNote.strumline.noteskinData.splashes.offset[0],
 								thisNote.strumnote.y + thisNote.strumline.noteskinData.splashes.offset[1]);
-							splash.cameras = [camUI];
+							splash.cameras = thisNote.strumline.cameras;
 							// splash.scale = thisNote.strumnote.scale;
 							noteSplashes.add(splash);
 							splash.splash();
@@ -785,7 +785,7 @@ class PlayState extends FlxState
 			return;
 		var longNoteCover:LongNoteCover = new LongNoteCover(strumNote, strumNote.x + strumNote.strumline.noteskinData.sustainCovers.offset[0],
 			strumNote.y + strumNote.strumline.noteskinData.sustainCovers.offset[1], goodCover);
-		longNoteCover.cameras = [camUI];
+		longNoteCover.cameras = strumNote.strumline.cameras;
 		longNoteCovers.add(longNoteCover);
 		longNoteCover.start();
 	}
